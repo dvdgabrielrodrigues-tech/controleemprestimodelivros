@@ -1,0 +1,121 @@
+Algoritmo "controleemprestimodelivros"
+// Descrição   : Aqui você descreve o que o programa faz! (controla o emprestimo dos livros)
+// Autor(a)    : David Gabriel 
+// Data atual  : 20/10/2025
+Var
+// Seção de Declarações das variáveis 
+   opcao, totalEmprestimos, i, escolhaLivro, escolhaNome: inteiro
+   nomeAluno: vetor[1..100] de caractere
+   nomeLivro: vetor[1..100] de caractere
+   dataEmprestimo: vetor[1..100] de caractere
+   dataDevolucao: vetor[1..100] de caractere
+   livrosDisponiveis: vetor[1..3] de caractere
+   nomesDisponiveis: vetor[1..3] de caractere
+   dataAtual: caractere
+   diaAtual, mesAtual, anoAtual, diaDev, mesDev, anoDev: inteiro
+   diasNoMes: inteiro
+
+Inicio
+   // Data atual do sistema
+   dataAtual <- "20/10/2025"
+   diaAtual <- 20
+   mesAtual <- 10
+   anoAtual <- 2025
+
+   // Livros pré-cadastrados
+   livrosDisponiveis[1] <- "Fim de Noite"
+   livrosDisponiveis[2] <- "Game Frols"
+   livrosDisponiveis[3] <- "As Estrelas"
+
+   // Nomes pré-cadastrados
+   nomesDisponiveis[1] <- "Ana Silva"
+   nomesDisponiveis[2] <- "Bruno Santos"
+   nomesDisponiveis[3] <- "Carla Souza"
+
+   totalEmprestimos <- 0
+
+   // Menu principal
+   repita
+      escreval("BIBLIOTECA ESCOLAR")
+      escreval("Data atual do sistema: ", dataAtual)
+      escreval("1 - Registrar novo empréstimo")
+      escreval("2 - Listar empréstimos")
+      escreval("0 - Sair")
+      escreva("Escolha uma opção: ")
+      leia(opcao)
+
+      // Opção 1 - Novo empréstimo
+      se opcao = 1 entao
+         se totalEmprestimos < 100 entao
+            totalEmprestimos <- totalEmprestimos + 1
+            
+            // Escolha do livro
+            escreval("Escolha um livro: ")
+            para i de 1 ate 3 faca
+               escreval(i, " - ", livrosDisponiveis[i])
+            fimpara
+            escreva("Digite o número do livro: ")
+            leia(escolhaLivro)
+            nomeLivro[totalEmprestimos] <- livrosDisponiveis[escolhaLivro]
+
+            // Data do empréstimo
+            dataEmprestimo[totalEmprestimos] <- dataAtual
+
+            // Cálculo da data de devolução (7 dias após)
+            diaDev <- diaAtual + 7
+            mesDev <- mesAtual
+            anoDev <- anoAtual
+
+            // Definir número de dias no mês
+            se (mesAtual = 1) ou (mesAtual = 3) ou (mesAtual = 5) ou (mesAtual = 7) ou (mesAtual = 8) ou (mesAtual = 10) ou (mesAtual = 12) entao
+               diasNoMes <- 31
+            senao
+               se (mesAtual = 4) ou (mesAtual = 6) ou (mesAtual = 9) ou (mesAtual = 11) entao
+                  diasNoMes <- 30
+               senao
+                  diasNoMes <- 28
+               fimse
+            fimse
+
+            // Ajuste se ultrapassar os dias do mês
+            se diaDev > diasNoMes entao
+               diaDev <- diaDev - diasNoMes
+               mesDev <- mesDev + 1
+               se mesDev > 12 entao
+                  mesDev <- 1
+                  anoDev <- anoDev + 1
+               fimse
+            fimse
+            
+            escreval("Empréstimo registrado com sucesso!")
+            escreval("Data prevista para devolução: ", dataDevolucao[totalEmprestimos])
+            escreval("data da devolucao", 27102025)
+
+         senao
+            escreval("Limite de empréstimos atingido!")
+         fimse
+
+      // Opção 2 - Listar empréstimos
+      senao
+         se opcao = 2 entao
+            se totalEmprestimos = 0 entao
+               escreval("Nenhum empréstimo registrado ainda.")
+            senao
+               escreval("LISTA DE EMPRÉSTIMOS")
+               para i de 1 ate totalEmprestimos faca
+                  escreval("Empréstimo ", i)
+                  escreval("Aluno: ", nomeAluno[i])
+                  escreval("Livro: ", nomeLivro[i])
+                  escreval("Data do Empréstimo: ", dataEmprestimo[i])
+                  escreval("Data de Devolução: ", dataDevolucao[i])
+                  escreval("")
+               fimpara
+            fimse
+         fimse
+      fimse
+
+   ate opcao = 0
+
+   escreval("Saindo do sistema. Obrigado!")
+
+Fimalgoritmo
